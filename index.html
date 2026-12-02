@@ -1400,115 +1400,131 @@
 </section>
 
 <!-- Bottom Treatment -->
-<section style="background:var(--beige);" id="bottom-treatment">
+<section id="bottom-treatment">
+  <style>
+    #bottom-treatment { background: linear-gradient(180deg, #f4efe7 0%, #faf8f5 45%, #f4efe7 100%); }
+    .bt-method { text-align: center; font-family: 'Noto Serif JP', serif; font-size: 0.82rem; letter-spacing: 0.14em; color: var(--brown); margin-bottom: 48px; }
+    .bt-lead { text-align: center; font-family: 'Noto Serif JP', serif; font-weight: 400; color: var(--dark); font-size: 1.45rem; line-height: 2; letter-spacing: 0.08em; margin-bottom: 40px; }
+    .bt-lead small { display: block; font-size: 0.95rem; color: var(--brown); letter-spacing: 0.14em; margin-bottom: 8px; }
+    .bt-lead span { display: inline-block; }
+
+    .bt-pyramid { display: grid; grid-template-columns: 1fr minmax(0, 300px) 1fr; grid-template-areas: "base figure top"; gap: 24px; align-items: stretch; margin-bottom: 36px; }
+    .bt-figure { grid-area: figure; align-self: center; }
+    .bt-figure svg { display: block; width: 100%; height: auto; }
+    .bt-label h5 { font-family: 'Noto Serif JP', serif; font-weight: 500; font-size: 0.9rem; letter-spacing: 0.08em; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid currentColor; }
+    .bt-label ul { list-style: none; font-size: 0.8rem; line-height: 2; }
+    .bt-label-base { grid-area: base; align-self: end; color: var(--brown); text-align: right; }
+    .bt-label-base li { color: var(--dark); }
+    .bt-label-top { grid-area: top; align-self: start; color: #9a8c80; }
+
+    .bt-message { text-align: center; font-family: 'Noto Serif JP', serif; font-size: 1.02rem; line-height: 2.3; color: var(--dark); letter-spacing: 0.05em; margin-bottom: 56px; }
+    .bt-message span { display: inline-block; }
+    .bt-message strong { font-weight: 500; background: linear-gradient(transparent 68%, rgba(200,184,154,0.45) 68%); }
+
+    .bt-inclusive { background: #fffdfa; border: 1px solid var(--taupe); outline: 1px solid rgba(200,184,154,0.45); outline-offset: 5px; padding: 36px 28px; margin: 0 5px 64px; text-align: center; }
+    .bt-inclusive h3 { font-family: 'Noto Serif JP', serif; font-weight: 400; font-size: 1.3rem; letter-spacing: 0.12em; color: var(--brown); margin-bottom: 8px; }
+    .bt-inclusive p { font-size: 0.85rem; color: var(--text); line-height: 1.9; margin-bottom: 24px; }
+    .bt-inclusive p span { display: inline-block; }
+    .bt-inclusive ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .bt-inclusive li { display: flex; align-items: center; justify-content: center; min-height: 64px; padding: 10px 8px; background: var(--beige); font-family: 'Noto Serif JP', serif; font-size: 0.85rem; line-height: 1.7; color: var(--dark); }
+
+    .bt-steps { list-style: none; display: flex; flex-direction: column; gap: 28px; margin-bottom: 56px; }
+    .bt-step { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; align-items: center; padding-bottom: 28px; border-bottom: 1px solid rgba(200,184,154,0.4); }
+    .bt-step img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 2px; }
+    .bt-num { display: block; font-family: 'Noto Serif JP', serif; font-size: 0.8rem; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 4px; }
+    .bt-step h4 { font-family: 'Noto Serif JP', serif; font-weight: 500; font-size: 1.1rem; letter-spacing: 0.06em; color: var(--dark); margin-bottom: 10px; }
+    .bt-step p { font-size: 0.9rem; line-height: 2.1; color: var(--text); }
+
+    .bt-closing { text-align: center; font-family: 'Noto Serif JP', serif; color: var(--dark); font-size: 1.12rem; line-height: 2.3; letter-spacing: 0.06em; }
+    .bt-closing span { display: inline-block; }
+
+    @media (max-width: 680px) {
+      .bt-method { font-size: 0.72rem; letter-spacing: 0.08em; margin-bottom: 36px; }
+      .bt-lead { font-size: 1.15rem; letter-spacing: 0.04em; }
+      .bt-pyramid { grid-template-columns: 1fr 1fr; grid-template-areas: "figure figure" "base top"; gap: 20px 16px; }
+      .bt-figure { width: 100%; max-width: 260px; justify-self: center; }
+      .bt-label-base, .bt-label-top { align-self: start; text-align: center; }
+      .bt-label ul { font-size: 0.76rem; }
+      .bt-message { font-size: 0.92rem; }
+      .bt-inclusive { padding: 28px 14px; }
+      .bt-inclusive ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bt-inclusive li { font-size: 0.76rem; }
+      .bt-step { grid-template-columns: 1fr; gap: 16px; }
+      .bt-closing { font-size: 0.95rem; }
+    }
+  </style>
   <div class="section-inner">
     <p class="section-label">Special Care</p>
     <h2>ボトムトリートメント</h2>
     <div class="divider"></div>
+    <p class="bt-method">cochi Hair&amp;Spa オリジナル ヘアケアメソッド</p>
 
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; margin-bottom:48px;">
+    <h3 class="bt-lead"><small>“髪は傷んでからでは遅い”</small><span>髪を傷ませない</span><span>ボトムケア</span></h3>
 
-      <!-- イラスト -->
-      <div style="display:flex; flex-direction:column; align-items:center; gap:16px;">
-        <svg viewBox="0 0 320 365" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:300px;">
-          <!-- 髪の断面図イラスト（分かりやすさ重視：色分けした同心円＋横に凡例） -->
-
-          <!-- タイトル -->
-          <text x="160" y="24" font-size="14" font-weight="700" fill="#6b5540" font-family="'Noto Serif JP', serif" text-anchor="middle" letter-spacing="0.12em">髪の断面構造</text>
-          <line x1="122" y1="34" x2="198" y2="34" stroke="#c8b89a" stroke-width="1"/>
-
-          <!-- 同心円（外側から順に重ねて描くことでリング状に見せる） -->
-          <circle cx="160" cy="150" r="95" fill="#d9c8a4" stroke="#b8966a" stroke-width="1"/>
-          <circle cx="160" cy="150" r="76" fill="#f5efe1" stroke="#c8b89a" stroke-width="1"/>
-          <circle cx="160" cy="150" r="32" fill="#b8966a" opacity="0.55"/>
-
-          <!-- 凡例（色の意味を並べて説明することで一目で分かるように） -->
-          <rect x="45" y="260" width="16" height="16" fill="#d9c8a4" stroke="#b8966a" stroke-width="0.8"/>
-          <text x="70" y="273" font-size="12" fill="#5c4a36" font-family="'Noto Sans JP', sans-serif">キューティクル：髪を守るうろこ状の層</text>
-
-          <rect x="45" y="296" width="16" height="16" fill="#f5efe1" stroke="#c8b89a" stroke-width="0.8"/>
-          <text x="70" y="309" font-size="12" fill="#5c4a36" font-family="'Noto Sans JP', sans-serif">コルテックス：潤い・ハリを保つ層</text>
-
-          <rect x="45" y="332" width="16" height="16" fill="#b8966a" opacity="0.55" stroke="#b8966a" stroke-width="0.8"/>
-          <text x="70" y="345" font-size="12" fill="#5c4a36" font-family="'Noto Sans JP', sans-serif">メデュラ（髄質）：髪の中心部分</text>
+    <div class="bt-pyramid">
+      <div class="bt-figure">
+        <svg viewBox="0 0 300 240" role="img" aria-label="ボトムケアがすべてのトリートメントの土台になることを示すピラミッド図">
+          <polygon points="150,10 61.6,139.2 150,161" fill="#ece5da"/>
+          <polygon points="150,10 150,161 238.4,139.2" fill="#ddd3c4"/>
+          <polyline points="100.6,82.2 150,94.4 199.4,82.2" fill="none" stroke="#faf8f5" stroke-width="2"/>
+          <polygon points="59,144 150,166.5 150,232 20,200" fill="#c4a67a"/>
+          <polygon points="150,166.5 241,144 280,200 150,232" fill="#a98a60"/>
         </svg>
-
-        <!-- ボトムトリートメントの考え方 -->
-        <div style="width:100%; align-self:stretch; padding:8px 4px; box-sizing:border-box;">
-          <h3 style="font-family:'Noto Serif JP',serif; font-weight:400; font-size:1rem; color:var(--dark); letter-spacing:0.05em; margin-bottom:14px; text-align:center;">
-            ボトムトリートメントの考え方
-          </h3>
-          <p style="font-size:0.82rem; line-height:1.9; color:var(--text); margin-bottom:22px; text-align:center;">
-            傷んだ髪にトリートメントをするのではなく、<br>
-            髪を傷ませないケアが「ボトムトリートメント」です。
-          </p>
-          <svg viewBox="0 0 380 280" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:320px; display:block; margin:0 auto;">
-            <!-- 上部：従来のケア -->
-            <polygon points="160,20 100,140 220,140" fill="#f5efe1" stroke="#c8b89a" stroke-width="1"/>
-            <!-- 下部：ボトムトリートメント（すべてを支える土台） -->
-            <polygon points="100,140 220,140 280,240 40,240" fill="#b8966a" stroke="#8c6e52" stroke-width="1"/>
-            <line x1="40" y1="240" x2="280" y2="240" stroke="#8c6e52" stroke-width="1.5"/>
-
-            <!-- 従来のケアのラベル -->
-            <line x1="220" y1="90" x2="238" y2="90" stroke="#c8b89a" stroke-width="1"/>
-            <text x="246" y="66" font-size="11" fill="#8c6e52" font-family="'Noto Sans JP', sans-serif" letter-spacing="0.03em">従来のケア</text>
-            <text x="246" y="88" font-size="10.5" fill="#8c6e52" font-family="'Noto Sans JP', sans-serif">システムトリートメント</text>
-            <text x="246" y="104" font-size="10.5" fill="#8c6e52" font-family="'Noto Sans JP', sans-serif">酸性トリートメント</text>
-            <text x="246" y="120" font-size="10.5" fill="#8c6e52" font-family="'Noto Sans JP', sans-serif">髪質改善 など</text>
-
-            <!-- 土台（ボトムトリートメント）のラベル -->
-            <text x="160" y="196" font-size="15" font-weight="700" fill="#faf8f5" text-anchor="middle" font-family="'Noto Serif JP', serif" letter-spacing="0.06em">ボトムトリートメント</text>
-            <text x="160" y="216" font-size="10.5" fill="#f5efe1" text-anchor="middle" font-family="'Noto Sans JP', sans-serif" letter-spacing="0.02em">すべてのケアを支える土台</text>
-          </svg>
-        </div>
       </div>
-
-      <!-- テキスト -->
-      <div>
-        <div style="background:var(--gold); color:var(--cream); display:inline-block; font-size:0.7rem; letter-spacing:0.2em; padding:6px 14px; border-radius:2px; margin-bottom:24px;">
-          毎回無料でご提供
-        </div>
-        <p style="font-size:0.95rem; line-height:2.2; color:var(--text); margin-bottom:20px;">
-          ボトムトリートメントとは、薬剤施術の前に行う<strong style="color:var(--dark); font-weight:500;">「髪を傷ませないためのトリートメント」</strong>です。
-        </p>
-        <p style="font-size:0.95rem; line-height:2.2; color:var(--text); margin-bottom:20px;">
-          薬剤施術によって流出してしまうタンパク質や水分などを事前に補うことで、髪を傷ませずに施術ができます。さらに<strong style="color:var(--dark); font-weight:500;">水素による活性酸素の除去</strong>も同時に行い、未来のダメージも予防します。
-        </p>
-        <p style="font-size:0.95rem; line-height:2.2; color:var(--text); margin-bottom:32px;">
-          cochi Hair&amp;Spaでは、薬剤を使用する施術のお客様全員に、<strong style="color:var(--dark); font-weight:500;">毎回無料</strong>でボトムトリートメントをご提供しています。
-        </p>
-
-        <!-- 効果リスト -->
-        <div style="display:flex; flex-direction:column; gap:12px;">
-          <div style="display:flex; align-items:flex-start; gap:14px;">
-            <span style="color:var(--gold); font-size:1rem; margin-top:2px; flex-shrink:0;">✦</span>
-            <p style="font-size:0.88rem; color:var(--text); line-height:1.9;">タンパク質・水分を事前に補い、髪の内部を補強する</p>
-          </div>
-          <div style="display:flex; align-items:flex-start; gap:14px;">
-            <span style="color:var(--gold); font-size:1rem; margin-top:2px; flex-shrink:0;">✦</span>
-            <p style="font-size:0.88rem; color:var(--text); line-height:1.9;">カラー・パーマによるダメージを最小限に抑える</p>
-          </div>
-          <div style="display:flex; align-items:flex-start; gap:14px;">
-            <span style="color:var(--gold); font-size:1rem; margin-top:2px; flex-shrink:0;">✦</span>
-            <p style="font-size:0.88rem; color:var(--text); line-height:1.9;">水素で活性酸素を除去し、未来のダメージを予防する</p>
-          </div>
-          <div style="display:flex; align-items:flex-start; gap:14px;">
-            <span style="color:var(--gold); font-size:1rem; margin-top:2px; flex-shrink:0;">✦</span>
-            <p style="font-size:0.88rem; color:var(--text); line-height:1.9;">カラーの色持ちを向上させる</p>
-          </div>
-        </div>
+      <div class="bt-label bt-label-base">
+        <h5>土台のボトムケア</h5>
+        <ul><li>レブリン酸</li><li>ドコサラクトン</li><li>リピジュア</li><li>フムスエキス など</li></ul>
+      </div>
+      <div class="bt-label bt-label-top">
+        <h5>従来のトリートメント</h5>
+        <ul><li>システムトリートメント</li><li>酸性トリートメント</li><li>髪質改善 など</li></ul>
       </div>
     </div>
 
-    <!-- モバイル対応 -->
-    <style>
-      @media (max-width: 680px) {
-        #bottom-treatment .section-inner > div:first-of-type {
-          grid-template-columns: 1fr !important;
-        }
-      }
-    </style>
+    <p class="bt-message"><span>ダメージをしてからのケアではなく</span><br><strong>“ダメージをさせないトリートメント”</strong><span>が</span><br><span>全施術にセットとなります。</span></p>
 
+    <div class="bt-inclusive">
+      <h3>All Inclusive Hair Care</h3>
+      <p><span>当店では下記メニューが</span><span>追加料金なしで全て含まれています</span></p>
+      <ul><li>ボトムケア</li><li>オーガニックカラー</li><li>高濃度水素ケア</li><li>ノンジアミン処方</li><li>ヘア＆スカルプ<br>デトックススパ 5min</li><li>cochi オリジナル<br>トリートメント</li></ul>
+    </div>
+
+    <ol class="bt-steps">
+      <li class="bt-step">
+        <img src="images/bt_01_pre.jpg" alt="薬剤をつける前に、髪へ処理剤をスプレー" loading="lazy" width="299" height="170">
+        <div>
+          <span class="bt-num">01</span>
+          <h4>施術前の前処理</h4>
+          <p>地肌と薬剤に、ジアミン・アルカリの吸収を抑える特別な処理剤を塗布。<br>毛先に必要な栄養素を事前に補給していきます。</p>
+        </div>
+      </li>
+      <li class="bt-step">
+        <img src="images/bt_02_agent.jpg" alt="なめらかな泡状の薬剤" loading="lazy" width="299" height="170">
+        <div>
+          <span class="bt-num">02</span>
+          <h4>髪への負担を考えた薬剤処方</h4>
+          <p>使用する薬剤の中にも、毛髪内部の補強やうねりの抑制をするケア成分を添加していきます。<br>カラー剤はオーガニックを標準装備。</p>
+        </div>
+      </li>
+      <li class="bt-step">
+        <img src="images/bt_03_rinse.jpg" alt="シャンプー台で髪をすすぐ様子" loading="lazy" width="299" height="170">
+        <div>
+          <span class="bt-num">03</span>
+          <h4>アルカリ・過酸化水素の除去</h4>
+          <p>薬剤に含まれるアルカリや過酸化水素の残留を除去できる処理剤を塗布。<br>残留物を残さずに、しっかり除去していきます。</p>
+        </div>
+      </li>
+      <li class="bt-step">
+        <img src="images/bt_04_h2.jpg" alt="つやのある黒髪の仕上がり" loading="lazy" width="299" height="170">
+        <div>
+          <span class="bt-num">04</span>
+          <h4>高濃度水素ケア</h4>
+          <p>日常の紫外線や外的ストレス、そして薬剤塗布により発生する悪玉活性酸素を完全無害化できる水素パウダーを添加し、酸化によるダメージやエイジングを未然に防ぎます。</p>
+        </div>
+      </li>
+    </ol>
+
+    <p class="bt-closing"><span>未来のダメージを予防しながら、</span><span>同時に髪質を改善する。</span><br><span>“髪を傷ませない”工程で</span><span>施術を進めていきます。</span></p>
   </div>
 </section>
 
