@@ -12,6 +12,7 @@
   // ================================================================
   const SHEETS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyEHajt85Ke0DBk9SED20zOBQ2QMG6_g2W8HhheyvWXBsF81fEMbHiCgu1wDJvfRXao/exec';
   const TRACKER_VERSION = 2;
+  const GOOGLE_ADS_LINE_CONVERSION = 'AW-11529839865/GMdECKmt6MMdEPnJ7fkq';
 
   // ================================================================
   // セクション定義（v1 と同一）
@@ -333,6 +334,10 @@
         page_label: pageName, page_path: pagePath, device_type: DEVICE, source_group: SOURCE.src,
       }, params));
     }
+    // Google 広告コンバージョン「LINE予約クリック」（サロンページのみ）
+    if (type === 'line' && !isRecruit && typeof window.gtag === 'function') {
+      window.gtag('event', 'conversion', { send_to: GOOGLE_ADS_LINE_CONVERSION });
+    }
     updateInsightLevel(level);
   }
 
@@ -343,7 +348,7 @@
       const href = (link.getAttribute('href') || link.href || '').toLowerCase();
       const text = (link.textContent || '').trim();
 
-      if (href.includes('line.me') || href.includes('lin.ee') || text.includes('LINE')) {
+      if (href.includes('line.me') || href.includes('lin.ee') || href.includes('stekina.com/line-app') || text.includes('LINE')) {
         trackCTA('line', text, 3);
       } else if (href.startsWith('tel:')) {
         trackCTA('phone', text || href.replace('tel:', ''), 3);
